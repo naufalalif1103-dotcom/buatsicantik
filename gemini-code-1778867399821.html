@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Alicia Sayang ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #fff0f3;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .container {
+            width: 85%;
+            max-width: 400px;
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(255, 75, 110, 0.2);
+            text-align: center;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+        .slide { display: none; animation: fadeIn 0.8s ease; }
+        .slide.active { display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stiker { width: 150px; margin-bottom: 20px; border-radius: 15px; }
+        h1 { color: #ff4b6e; font-size: 24px; margin-bottom: 15px; }
+        p { color: #555; font-size: 16px; line-height: 1.5; margin-bottom: 25px; }
+
+        button {
+            background: #ff4b6e;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 75, 110, 0.3);
+        }
+        button:hover { transform: scale(1.05); background: #ff2a54; }
+
+        .btn-no {
+            background: #ddd;
+            color: #777;
+            position: absolute;
+            box-shadow: none;
+        }
+
+        #wa-input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            margin-bottom: 10px;
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ganti musik.mp3 dengan file lagu kamu nanti -->
+    <audio id="lagu" loop>
+        <source src="musik.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        
+        <!-- Halaman 1 -->
+        <div class="slide active" id="s1">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ3bm5qZzR4eXp3YjR3eXp3YjR3eXp3YjR3eXp3YjR3eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MDJ9IbxxvDUQM/giphy.gif" class="stiker">
+            <h1>Hai Alicia yang cantik... ✨</h1>
+            <p>Aku punya pesan kecil buat kamu. Klik tombol di bawah ya.</p>
+            <button onclick="nextSlide(1, true)">Lanjut & Music 🎵</button>
+        </div>
+
+        <!-- Halaman 2 -->
+        <div class="slide" id="s2">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueGZ3bm5qZzR4eXp3YjR3eXp3YjR3eXp3YjR3eXp3YjR3eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" class="stiker">
+            <h1>Kamu bete ya sama aku? 🥺</h1>
+            <p>Maafin aku ya kalau belakangan ini bikin kamu sedih...</p>
+            <button onclick="nextSlide(2)">Iya, kenapa emang? ➡️</button>
+        </div>
+
+        <!-- Halaman 3 -->
+        <div class="slide" id="s3">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbm5qZzR4eXp3YjR3eXp3YjR3eXp3YjR3eXp3YjR3eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/v9W28MvC67C860Z86P/giphy.gif" class="stiker">
+            <h1>Aku minta maaf ya...</h1>
+            <p>Aku sadar aku salah dan udah bikin kamu kesel. Aku nggak mau kita berantem terus.</p>
+            <button onclick="nextSlide(3)">Janji ya? ➡️</button>
+        </div>
+
+        <!-- Halaman 4 (Terakhir) -->
+        <div class="slide" id="s4">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHF4eXp3YjR3eXp3YjR3eXp3YjR3eXp3YjR3eXp3YjR3ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/l0HlS66H7JjX00MIE/giphy.gif" class="stiker">
+            <h1>Mau kan maafin aku? ❤️</h1>
+            <p>Ketik sesuatu buat aku di bawah ya:</p>
+            <textarea id="wa-input" placeholder="Iya dimaafin..."></textarea>
+            <div style="display: flex; gap: 10px; justify-content: center; position: relative; height: 50px;">
+                <button onclick="kirimWA()">Iya, Mau</button>
+                <button class="btn-no" id="btn-no" onmouseover="lari()">Gak!</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function nextSlide(current, startMusic = false) {
+            if(startMusic) {
+                document.getElementById('lagu').play();
+            }
+            document.getElementById('s' + current).classList.remove('active');
+            document.getElementById('s' + (current + 1)).classList.add('active');
+        }
+
+        function lari() {
+            const btnNo = document.getElementById('btn-no');
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+            btnNo.style.position = "fixed";
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        }
+
+        function kirimWA() {
+            // GANTI NOMOR WA KAMU DI SINI (Gunakan kode 62)
+            const noWA = "628123456789"; 
+            const pesan = document.getElementById('wa-input').value || "Iya dimaafin kok!";
+            const link = `https://api.whatsapp.com/send?phone=${noWA}&text=${encodeURIComponent("Pesan dari Alicia: " + pesan)}`;
+            window.location.href = link;
+        }
+    </script>
+</body>
+</html>
